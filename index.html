@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenBillion — Your GreenTech Startup Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0f7a55;
+    --green-light: #e6f5ee;
+    --green-mid: #1db87a;
+    --green-dark: #064d35;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --ink: #0d1117;
+    --ink-soft: #374151;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --white: #ffffff;
+    --bg: #f9fafb;
+    --tag-bg: #ecfdf5;
+    --tag-color: #065f46;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 80px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #0f7a5530 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.05;
+    max-width: 800px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    color: var(--green-mid);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #9ca3af;
+    max-width: 560px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat strong {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .hero-stat span {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 48px;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  /* REALITY CHECK */
+  .reality-box {
+    background: #fff8e1;
+    border: 1.5px solid #f59e0b;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .reality-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .reality-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+
+  .reality-box p {
+    font-size: 15px;
+    color: #78350f;
+    line-height: 1.7;
+  }
+
+  /* IDEA CARDS */
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .idea-card {
+    background: var(--white);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .idea-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .idea-card.winner {
+    border: 2px solid var(--green-mid);
+    position: relative;
+  }
+
+  .winner-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--green);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .card-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-emoji {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .card-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .card-body {
+    padding: 20px 28px 24px;
+  }
+
+  .card-pitch {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .card-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .metric {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .metric-value {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .metric-value.green { color: var(--green); }
+  .metric-value.amber { color: var(--amber); }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .tag.hard {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  /* VERDICT SECTION */
+  .verdict-divider {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: 64px 0;
+  }
+
+  .winner-section {
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: 24px;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+
+  .winner-section::after {
+    content: '★';
+    position: absolute;
+    font-size: 220px;
+    right: -20px;
+    top: -40px;
+    color: rgba(255,255,255,0.03);
+    font-family: 'Clash Display', sans-serif;
+  }
+
+  .winner-section .section-label {
+    color: var(--green-mid);
+  }
+
+  .winner-section .section-title {
+    color: #fff;
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 12px;
+  }
+
+  .winner-section p {
+    color: #9ca3af;
+    font-size: 16px;
+    max-width: 640px;
+    margin-bottom: 40px;
+    line-height: 1.75;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .roadmap-step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 0 0 36px 0;
+  }
+
+  .step-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Clash Display', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-mid);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    padding-top: 10px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.7;
+    margin-bottom: 0;
+    max-width: 520px;
+  }
+
+  /* PM ROLE SECTION */
+  .pm-section {
+    background: var(--white);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 40px 44px;
+    margin-bottom: 32px;
+  }
+
+  .pm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .pm-column h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    color: var(--green);
+  }
+
+  .pm-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pm-list li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .pm-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* FUNDING SECTION */
+  .funding-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .funding-card {
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .funding-stage {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .funding-amount {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .funding-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* INVESTORS */
+  .investors-section {
+    background: var(--green-light);
+    border-radius: 20px;
+    padding: 40px 44px;
+    margin-bottom: 24px;
+  }
+
+  .investors-section h3 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--green-dark);
+  }
+
+  .investor-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .investor-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border: 1px solid rgba(15,122,85,0.2);
+  }
+
+  .investor-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* BOTTOM CTA */
+  .bottom-cta {
+    background: var(--ink);
+    padding: 64px 48px;
+    text-align: center;
+  }
+
+  .bottom-cta h2 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .bottom-cta p {
+    color: #6b7280;
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+
+  .cta-pills {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .pill-primary {
+    background: var(--green-mid);
+    color: #fff;
+  }
+
+  .pill-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #d1d5db;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 14px;
+  }
+
+  th {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  td:first-child { font-weight: 500; color: var(--ink); }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+  }
+
+  .score-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 28px;
+  }
+
+  /* SEPARATORS */
+  .section-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 24px 40px; }
+    .section { padding: 48px 24px; }
+    .pm-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .winner-section { padding: 36px 24px; }
+    .investors-section { padding: 28px 24px; }
+    .pm-section { padding: 28px 24px; }
+    .bottom-cta { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">GreenBillion Playbook · 2025 Edition</div>
+  <h1>You don't need to code.<br>You need a <span>billion-dollar problem</span>.</h1>
+  <p class="hero-sub">A non-technical founder's complete guide to launching a funded GreenTech startup — from idea validation to Series A.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <strong>$1.8T</strong>
+      <span>Global cleantech market by 2030</span>
+    </div>
+    <div class="hero-stat">
+      <strong>5 ideas</strong>
+      <span>Rigorously evaluated below</span>
+    </div>
+    <div class="hero-stat">
+      <strong>1 winner</strong>
+      <span>Best fit for a non-technical PM founder</span>
+    </div>
+  </div>
+</div>
+
+<!-- REALITY CHECK -->
+<div class="section" style="padding-bottom: 0;">
+  <div class="reality-box">
+    <div class="reality-icon">⚡</div>
+    <div>
+      <h3>The honest truth before we begin</h3>
+      <p>Getting rich from a startup is possible — but the path is: <strong>solve a real problem → build a small proof → get customers → raise money → scale fast.</strong> No amount of "hopping on a trend" skips these steps. What you <em>can</em> do as a non-technical PM founder is own the product vision, hire engineers, and convince investors. That's actually more valuable than writing code. This playbook is built around that reality.</p>
+    </div>
+  </div>
+</div>
+
+<!-- IDEAS SECTION -->
+<div class="section">
+  <div class="section-label">Step 01 — Idea Iteration</div>
+  <h2 class="section-title">5 GreenTech ideas, honestly evaluated</h2>
+  <p class="section-desc">Each idea is scored on founder-friendliness for a non-technical PM, funding potential, and market timing.</p>
+
+  <div class="ideas-grid">
+
+    <!-- IDEA 1 -->
+    <div class="idea-card">
+      <div class="card-header">
+        <span class="card-emoji">🏢</span>
+        <div class="card-title">CarbonDesk</div>
+        <div class="card-tagline">B2B carbon accounting SaaS for SMEs</div>
+      </div>
+      <div class="card-body">
+        <p class="card-pitch">Most carbon accounting tools are built for enterprises. 90% of global businesses are SMEs with zero tools, zero expertise, and incoming mandatory ESG reporting. CarbonDesk makes it dead simple: connect your utility bills, get your Scope 1/2/3 report, file compliance docs. You hire one climate scientist + one engineer. You own the product.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-label">Market Size</div>
+            <div class="metric-value green">$42B</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">PM Friendliness</div>
+            <div class="metric-value green">9/10</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Time to Revenue</div>
+            <div class="metric-value">8 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Funding Potential</div>
+            <div class="metric-value green">Very High</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Compliance-driven demand</span>
+          <span class="tag">Recurring SaaS revenue</span>
+          <span class="tag">Low tech complexity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEA 2 -->
+    <div class="idea-card">
+      <div class="card-header">
+        <span class="card-emoji">⚡</span>
+        <div class="card-title">GridPulse</div>
+        <div class="card-tagline">AI-powered demand response for commercial buildings</div>
+      </div>
+      <div class="card-body">
+        <p class="card-pitch">Buildings consume 40% of global energy. Most don't optimize when they use power. GridPulse sits between utilities and building management systems — it automatically shifts non-critical loads (HVAC, EV chargers, lighting) to off-peak hours, cutting bills 20-35%. Revenue model: share the savings.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-label">Market Size</div>
+            <div class="metric-value green">$60B</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">PM Friendliness</div>
+            <div class="metric-value amber">6/10</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Time to Revenue</div>
+            <div class="metric-value">14 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Funding Potential</div>
+            <div class="metric-value green">Very High</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Clear ROI for customers</span>
+          <span class="tag hard">Hardware integration complexity</span>
+          <span class="tag">Utility partnerships needed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEA 3 — WINNER -->
+    <div class="idea-card winner">
+      <div class="winner-badge">★ Best Fit</div>
+      <div class="card-header">
+        <span class="card-emoji">🌱</span>
+        <div class="card-title">ClimateLens</div>
+        <div class="card-tagline">Sustainability intelligence platform for supply chains</div>
+      </div>
+      <div class="card-body">
+        <p class="card-pitch">Every large brand needs to report on the carbon footprint of their suppliers — but their suppliers (factories in Vietnam, farms in Brazil) have zero visibility tools. ClimateLens gives brands a live dashboard of supplier emissions via mobile data collection + satellite imagery APIs. Brands pay. No hardware. No field ops. Pure SaaS + data.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-label">Market Size</div>
+            <div class="metric-value green">$28B</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">PM Friendliness</div>
+            <div class="metric-value green">9.5/10</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Time to Revenue</div>
+            <div class="metric-value">6 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Funding Potential</div>
+            <div class="metric-value green">Exceptional</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Regulation-driven pull</span>
+          <span class="tag">No hardware</span>
+          <span class="tag">Network effect moat</span>
+          <span class="tag">Enterprise ACV $80K+</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEA 4 -->
+    <div class="idea-card">
+      <div class="card-header">
+        <span class="card-emoji">🔋</span>
+        <div class="card-title">ReKindle</div>
+        <div class="card-tagline">EV battery second-life marketplace</div>
+      </div>
+      <div class="card-body">
+        <p class="card-pitch">EV batteries degrade to 80% capacity after ~8 years in cars — but they're still viable for stationary storage (homes, shops). ReKindle is the marketplace that connects auto OEMs (who need to offload old batteries legally) with solar installers who need cheap storage. You take a commission. Massive circular economy angle for investors.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-label">Market Size</div>
+            <div class="metric-value green">$18B</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">PM Friendliness</div>
+            <div class="metric-value amber">7/10</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Time to Revenue</div>
+            <div class="metric-value">12 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Funding Potential</div>
+            <div class="metric-value">High</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Marketplace model</span>
+          <span class="tag hard">OEM sales cycles are slow</span>
+          <span class="tag">Strong ESG narrative</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEA 5 -->
+    <div class="idea-card">
+      <div class="card-header">
+        <span class="card-emoji">🌊</span>
+        <div class="card-title">AquaTrace</div>
+        <div class="card-tagline">AI water risk scoring for real estate & insurance</div>
+      </div>
+      <div class="card-body">
+        <p class="card-pitch">Flood, drought, and water scarcity risk is the next "climate credit score" for every property. Insurers, mortgage lenders, and cities need this data. AquaTrace aggregates satellite hydrology data, climate models, and property records to generate a 1-100 water risk score per property. Sell via API to insurtech and proptech companies.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-label">Market Size</div>
+            <div class="metric-value green">$35B</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">PM Friendliness</div>
+            <div class="metric-value amber">6/10</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Time to Revenue</div>
+            <div class="metric-value">16 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Funding Potential</div>
+            <div class="metric-value green">Very High</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">API revenue model</span>
+          <span class="tag hard">Deep data science needed</span>
+          <span class="tag">Climate urgency tailwind</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section-label" style="margin-top: 56px;">Comparison Matrix</div>
+  <h3 class="section-title" style="font-size: 24px;">All 5 ideas, head-to-head</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Idea</th>
+          <th>Non-tech Founder Fit</th>
+          <th>Time to First $</th>
+          <th>Fundraisability</th>
+          <th>Key Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background: #f0fdf4;">
+          <td>🌱 ClimateLens <strong style="color: var(--green); font-size: 11px; margin-left: 6px;">WINNER</strong></td>
+          <td>
+            <div class="score-bar">
+              <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+              <span class="score-num">9.5</span>
+            </div>
+          </td>
+          <td>6 months</td>
+          <td>Exceptional</td>
+          <td>Enterprise sales cycles</td>
+        </tr>
+        <tr>
+          <td>🏢 CarbonDesk</td>
+          <td>
+            <div class="score-bar">
+              <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+              <span class="score-num">9</span>
+            </div>
+          </td>
+          <td>8 months</td>
+          <td>Very High</td>
+          <td>Crowded market</td>
+        </tr>
+        <tr>
+          <td>🔋 ReKindle</td>
+          <td>
+            <div class="score-bar">
+              <div class="bar-bg"><div class="bar-fill" style="width: 70%;"></div></div>
+              <span class="score-num">7</span>
+            </div>
+          </td>
+          <td>12 months</td>
+          <td>High</td>
+          <td>OEM partnership risk</td>
+        </tr>
+        <tr>
+          <td>⚡ GridPulse</td>
+          <td>
+            <div class="score-bar">
+              <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div>
+              <span class="score-num">6</span>
+            </div>
+          </td>
+          <td>14 months</td>
+          <td>Very High</td>
+          <td>Hardware complexity</td>
+        </tr>
+        <tr>
+          <td>🌊 AquaTrace</td>
+          <td>
+            <div class="score-bar">
+              <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div>
+              <span class="score-num">6</span>
+            </div>
+          </td>
+          <td>16 months</td>
+          <td>Very High</td>
+          <td>Deep data science needed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- WINNER DEEP DIVE -->
+<div class="section">
+  <div class="winner-section">
+    <div class="section-label">The Winner — Deep Dive</div>
+    <h2 class="section-title">🌱 ClimateLens</h2>
+    <p>Supply chain sustainability data for global brands. EU CSRD regulation already mandates this for 50,000+ companies. The problem is huge, urgent, and chronically underserved — and the product can be built without you writing a single line of code.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-step">
+        <div class="step-dot">1</div>
+        <div class="step-content">
+          <h4>Month 1–2: Validate the pain</h4>
+          <p>Book 30 calls with sustainability managers at fashion, food, or manufacturing brands. Ask: "How do you track your Tier-2 supplier emissions today?" (Answer: they don't, or they use Excel.) Get 3 people to say they'll pay for a solution. That's your LoI.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">2</div>
+        <div class="step-content">
+          <h4>Month 2–4: Build a prototype with no code</h4>
+          <p>Use Notion + Airtable + Zapier + a Figma prototype to simulate the dashboard. Hire a freelance full-stack engineer on contract. Your job: write the product spec, the user flows, and the "why this matters" story. Don't touch code.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">3</div>
+        <div class="step-content">
+          <h4>Month 5–6: First paying pilot</h4>
+          <p>Sign 2–3 pilot customers at $2K–$5K/month. This is your proof. It tells investors: real company, real money, real problem. Even $10K ARR at this stage is transformative for fundraising narrative.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">4</div>
+        <div class="step-content">
+          <h4>Month 6–8: Raise Pre-Seed ($500K–$1.5M)</h4>
+          <p>Approach climate-focused angels and pre-seed funds with your pilot data. Deck = problem, solution, traction, team, ask. You'll likely raise from 8–15 angels at $50K–$100K each. Target: $1M on a SAFE note at $6–8M cap.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">5</div>
+        <div class="step-content">
+          <h4>Month 12–18: Scale to Seed ($3M–$6M)</h4>
+          <p>Hire a proper CTO, a Head of Sales, and 2 engineers. Grow to $500K ARR. Get 10–15 enterprise clients. Now you go to Tier 1 climate VCs: Breakthrough Energy, Fifth Wall, Lowercarbon Capital. Seed at $15–20M valuation is the target.</p>
+        </div>
+      </div>
+      <div class="roadmap-step" style="padding-bottom: 0;">
+        <div class="step-dot">6</div>
+        <div class="step-content">
+          <h4>Year 3: Series A ($15M–$30M)</h4>
+          <p>$3M+ ARR, global expansion, deep integrations with ERP/SAP systems, proprietary emissions database. Series A at $60–100M valuation. At this point, you own 15–25% of a $100M+ company. That's your path to wealth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUR PM ROLE -->
+  <div class="pm-section">
+    <div class="section-label">Your Role</div>
+    <h3 class="section-title" style="font-size: 26px;">What you actually do as Founding PM</h3>
+    <p style="color: var(--muted); font-size: 15px; max-width: 600px;">You don't build the product — you define it. Here's exactly what that means day-to-day.</p>
+
+    <div class="pm-grid">
+      <div class="pm-column">
+        <h4>You own these things</h4>
+        <ul class="pm-list">
+          <li>Writing the product roadmap and user stories</li>
+          <li>Customer discovery calls and pain validation</li>
+          <li>Fundraising deck, narrative, and investor outreach</li>
+          <li>Hiring the founding engineer and early team</li>
+          <li>Pricing, packaging, and go-to-market strategy</li>
+          <li>Brand, positioning, and website copy</li>
+          <li>Design feedback and UX decisions</li>
+          <li>Partnerships with data providers (satellite APIs, climate databases)</li>
+        </ul>
+      </div>
+      <div class="pm-column">
+        <h4>You hire others for these</h4>
+        <ul class="pm-list">
+          <li>Backend / frontend development (hire or contract)</li>
+          <li>ML / data science for emissions modelling</li>
+          <li>Climate science advisory (1 part-time advisor is enough early)</li>
+          <li>Legal, compliance, and corporate setup</li>
+          <li>Accounting and financial modelling (fractional CFO)</li>
+          <li>Enterprise sales (once you have product-market fit)</li>
+          <li>DevOps and infrastructure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="section-sep">
+
+<!-- FUNDING SECTION -->
+<div class="section">
+  <div class="section-label">Step 03 — Fundraising</div>
+  <h2 class="section-title">The funding ladder</h2>
+  <p class="section-desc">GreenTech is one of the most fundable categories right now. Here's how to climb the ladder from zero to Series A.</p>
+
+  <div class="funding-grid">
+    <div class="funding-card">
+      <div class="funding-stage">Friends & Family</div>
+      <div class="funding-amount">$25K – $150K</div>
+      <div class="funding-desc">Enough to build a prototype and validate with 2–3 customers. No pitch deck needed. Just show the vision and ask for belief.</div>
+    </div>
+    <div class="funding-card" style="border-color: var(--green-mid);">
+      <div class="funding-stage">Pre-Seed</div>
+      <div class="funding-amount">$500K – $2M</div>
+      <div class="funding-desc">Climate angels + micro VCs. You need early customers or strong LOIs. SAFE notes at $5–8M cap. This is where most GreenTech startups begin institutional funding.</div>
+    </div>
+    <div class="funding-card">
+      <div class="funding-stage">Seed</div>
+      <div class="funding-amount">$2M – $6M</div>
+      <div class="funding-desc">Climate-focused VCs. You need $200K–$500K ARR and clear product-market fit. Valuation: $12–20M post-money. Use this to hire and scale sales.</div>
+    </div>
+    <div class="funding-card">
+      <div class="funding-stage">Series A</div>
+      <div class="funding-amount">$10M – $30M</div>
+      <div class="funding-desc">Tier 1 VCs. You need $1M–$3M ARR, a repeatable sales motion, and a clear path to $10M ARR. This is where the wealth-creation really begins for founders.</div>
+    </div>
+  </div>
+
+  <!-- INVESTORS TO TARGET -->
+  <div class="investors-section" style="margin-top: 32px;">
+    <h3>Target investors for a ClimateLens-type startup</h3>
+    <div class="investor-list">
+      <div class="investor-item">Lowercarbon Capital<span>Pre-seed to Series A climate focus</span></div>
+      <div class="investor-item">Breakthrough Energy Ventures<span>Deep tech + climate infrastructure</span></div>
+      <div class="investor-item">Fifth Wall<span>Built environment + proptech/climate</span></div>
+      <div class="investor-item">2150<span>European urban sustainability VC</span></div>
+      <div class="investor-item">Pale Blue Dot<span>Early-stage climate, Europe</span></div>
+      <div class="investor-item">Obvious Ventures<span>World Positive investing</span></div>
+      <div class="investor-item">MCJ Collective<span>Climate community + capital</span></div>
+      <div class="investor-item">Unreasonable Group<span>Impact + growth</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-sep">
+
+<!-- RESOURCES SECTION -->
+<div class="section">
+  <div class="section-label">Step 04 — Build Your Edge</div>
+  <h2 class="section-title">What to learn in the next 90 days</h2>
+  <p class="section-desc">You don't need an MBA. You need targeted, practical knowledge. Here's your non-technical founder learning stack.</p>
+
+  <div class="ideas-grid">
+    <div class="idea-card">
+      <div class="card-body" style="padding-top: 28px;">
+        <span class="card-emoji">📖</span>
+        <div class="card-title" style="margin: 12px 0 8px;">Books to read now</div>
+        <ul class="pm-list" style="margin-top: 8px;">
+          <li>The Mom Test — Rob Fitzpatrick (customer interviews)</li>
+          <li>Zero to One — Peter Thiel (startup thinking)</li>
+          <li>Inspired — Marty Cagan (product management)</li>
+          <li>Crossing the Chasm — Geoffrey Moore (B2B go-to-market)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="idea-card">
+      <div class="card-body" style="padding-top: 28px;">
+        <span class="card-emoji">🎓</span>
+        <div class="card-title" style="margin: 12px 0 8px;">Courses to take</div>
+        <ul class="pm-list" style="margin-top: 8px;">
+          <li>YC Startup School (free, online, incredible)</li>
+          <li>Product School PM Fundamentals</li>
+          <li>Climate Salad (climate startup community)</li>
+          <li>CSRD compliance overview (EU regulatory reading)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="idea-card">
+      <div class="card-body" style="padding-top: 28px;">
+        <span class="card-emoji">🛠</span>
+        <div class="card-title" style="margin: 12px 0 8px;">No-code tools to master</div>
+        <ul class="pm-list" style="margin-top: 8px;">
+          <li>Notion — product specs, internal wiki</li>
+          <li>Figma — wireframes, user flows (free tier is enough)</li>
+          <li>Linear — engineering task management</li>
+          <li>Pitch.com — beautiful fundraising decks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <h2>The best time to start was yesterday.<br>The second best time is today.</h2>
+  <p>You have the ideas. You have the drive. The only missing ingredient is momentum. Pick one idea. Book 10 customer calls this week. That's all.</p>
+  <div class="cta-pills">
+    <div class="pill pill-primary">ClimateLens is your best bet →</div>
+    <div class="pill pill-secondary">Save this document</div>
+  </div>
+</div>
+
+</body>
+</html>
